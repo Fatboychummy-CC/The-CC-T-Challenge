@@ -1,0 +1,14 @@
+{
+  "message.the_cct_challenge.welcome": "Welcome to The CC:Tweaked Challenge! This mod requires you to use Computers, Turtles, and Pocket Computers to fully beat Minecraft! For help, see the wiki at <TODO>.",
+
+  "message.the_cct_challenge.bypassing": "You are now bypassing challenge restrictions.",
+  "message.the_cct_challenge.not_bypassing": "You are no longer bypassing challenge restrictions.",
+
+  "message.the_cct_challenge.autonomous_confirmation": "Are you sure? Send the command again within 5 seconds to confirm. This action cannot be reversed.",
+  "message.the_cct_challenge.autonomous_confirmed": "You are now in autonomous mode.",
+  "message.the_cct_challenge.already_autonomous": "You are already in autonomous mode.",
+
+  "message.the_cct_challenge.help": "For help, please refer to the wiki at <TODO>!",
+
+  "message.the_cct_challenge.failed_permissions": "Could not find your permissions. Please try rejoining, and report this as a bug!"
+}

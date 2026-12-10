@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "the_cct_challenge",
+	"version": "${version}",
+	"name": "The CCT Challenge",
+	"description": "A challenge mod that restricts the player from acting upon the world. Use turtles, computers, and pocket computers to complete the game!",
+	"authors": [
+		"Fatboychummy"
+	],
+	"contact": {
+		"homepage": "https://github.com/fatboychummy-CC/TheCCTChallenge",
+		"sources": "https://github.com/fatboychummy-CC/TheCCTChallenge"
+	},
+	"license": "MIT",
+	"icon": "assets/the_cct_challenge/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"games.fatboychummy.the_cct_challenge.TheCCTChallenge"
+		],
+		"client": [
+			"games.fatboychummy.the_cct_challenge.client.TheCCTChallengeClient"
+		],
+		"fabric-datagen": [
+			"games.fatboychummy.the_cct_challenge.client.TheCCTChallengeDataGenerator"
+		]
+	},
+	"mixins": [
+		"the_cct_challenge.mixins.json",
+		{
+			"config": "the_cct_challenge.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"computercraft": "*"
+	}
+}

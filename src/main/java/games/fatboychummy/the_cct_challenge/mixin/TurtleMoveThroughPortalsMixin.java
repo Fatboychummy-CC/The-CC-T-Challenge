@@ -6,14 +6,17 @@ import dan200.computercraft.api.turtle.TurtleCommandResult;
 import dan200.computercraft.shared.turtle.core.MoveDirection;
 import dan200.computercraft.shared.turtle.core.TurtleMoveCommand;
 import games.fatboychummy.the_cct_challenge.TheCCTChallenge;
+import games.fatboychummy.the_cct_challenge.world.chunk.ChallengeTickets;
 import net.minecraft.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.portal.PortalForcer;
 import org.jetbrains.annotations.Nullable;
@@ -28,14 +31,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.Optional;
 
 @Mixin(TurtleMoveCommand.class)
-public class TurtleMoveNetherPortalMixin {
+public class TurtleMoveThroughPortalsMixin {
 	@Shadow
 	@Final
 	private MoveDirection direction;
 
 	@Unique
 	@Nullable
-    private static BlockPos getPortalDestination(
+    private static BlockPos getNetherPortalDestination(
 			ServerLevel source,
 			ServerLevel destination,
 			BlockPos sourcePos,
@@ -72,6 +75,70 @@ public class TurtleMoveNetherPortalMixin {
 		return portal.isPresent() ? portal.get().minCorner : null;
 	}
 
+	@Unique
+	private boolean portTo(
+			ITurtleAccess turtle,
+			CallbackInfoReturnable<TurtleCommandResult> cir,
+			ServerLevel currentLevel,
+			ServerLevel targetLevel,
+			BlockPos lastPosition,
+			BlockPos position,
+			int fuelCost
+	) {
+		// Ensure the direct chunk we need is loaded.
+		targetLevel.getChunk(
+				position.getX() >> 4,
+				position.getZ() >> 4,
+				ChunkStatus.FULL,
+				true
+		);
+
+		// Set a 1-minute timer to keep the chunk alive for the turtle to do... Whatever.
+		// Probably overkill, but turtles will full-load themselves anyways, so it doesn't matter that much.
+		targetLevel.getChunkSource().addRegionTicket(
+				ChallengeTickets.TURTLE_PORTAL_TICKET,
+				new ChunkPos(position),
+				3,
+				position
+		);
+
+
+		if (!turtle.teleportTo(targetLevel, position)) {
+			TheCCTChallenge.LOGGER.warn("Failed to yeet to other dimension.");
+			TheCCTChallenge.LOGGER.info("Position: {} | Dim: {}-{}", position, targetLevel, targetLevel.dimension());
+			cir.setReturnValue(TurtleCommandResult.failure("Movement failed"));
+			return false;
+		}
+
+		currentLevel.sendParticles(
+				ParticleTypes.END_ROD,
+				lastPosition.getX() + 0.5,
+				lastPosition.getY() + 0.5,
+				lastPosition.getZ() + 0.5,
+				25, 0.5, 1.0, 0.5, 0.05
+		);
+		targetLevel.sendParticles(
+				ParticleTypes.END_ROD,
+				position.getX() + 0.5,
+				position.getY() + 0.5,
+				position.getZ() + 0.5,
+				25, 0.5, 1.0, 0.5, 0.05
+		);
+
+		TheCCTChallenge.LOGGER.info("The turtle should have succeeded...");
+
+		turtle.consumeFuel(fuelCost);
+
+		switch (this.direction) {
+			case FORWARD -> turtle.playAnimation(TurtleAnimation.MOVE_FORWARD);
+			case BACK -> turtle.playAnimation(TurtleAnimation.MOVE_BACK);
+			case UP -> turtle.playAnimation(TurtleAnimation.MOVE_UP);
+			case DOWN -> turtle.playAnimation(TurtleAnimation.MOVE_DOWN);
+		}
+
+		return true;
+	}
+
 	@Inject(
 			at = @At(
 					value = "INVOKE",
@@ -88,7 +155,7 @@ public class TurtleMoveNetherPortalMixin {
 		BlockPos newPosition = currentPosition.relative(moveDirection);
 		BlockState state = turtle.getLevel().getBlockState(newPosition);
 
-		if (state.is(BlockTags.PORTALS)) {
+		if (state.is(Blocks.NETHER_PORTAL)) {
 			TheCCTChallenge.LOGGER.info("Le portalis");
 			// Force movement into the portal to succeed... So long as there's fuel.
 
@@ -103,12 +170,12 @@ public class TurtleMoveNetherPortalMixin {
 					level.getServer().getLevel(Level.OVERWORLD);
 
 			if (targetLevel == null) {
-				TheCCTChallenge.LOGGER.warn("Failed to get target level.");
+				TheCCTChallenge.LOGGER.warn("Failed to get target targetLevel.");
 				cir.setReturnValue(TurtleCommandResult.failure("Movement failed"));
 				return;
 			}
 
-			BlockPos netherPortalPos = getPortalDestination(
+			BlockPos netherPortalPos = getNetherPortalDestination(
 					level,
 					targetLevel,
 					newPosition,
@@ -122,40 +189,24 @@ public class TurtleMoveNetherPortalMixin {
 			}
 
 			newPosition = netherPortalPos.relative(moveDirection);
-			if (!turtle.teleportTo(targetLevel, newPosition)) {
-				TheCCTChallenge.LOGGER.warn("Failed to yeet to other dimension.");
-				TheCCTChallenge.LOGGER.info("Position: {} | Dim: {}-{}", newPosition, level, level.dimension());
+
+			cir.setReturnValue(
+					portTo(turtle, cir, level, targetLevel, currentPosition, newPosition, 1) ?
+							TurtleCommandResult.success() :
+							TurtleCommandResult.failure("Movement failed")
+			);
+		} else if (state.is(Blocks.END_PORTAL)) {
+			ServerLevel end = level.getServer().getLevel(Level.END);
+			if (end == null) {
+				TheCCTChallenge.LOGGER.warn("Failed to get the end.");
 				cir.setReturnValue(TurtleCommandResult.failure("Movement failed"));
 				return;
 			}
-
-			level.sendParticles(
-					ParticleTypes.END_ROD,
-					currentPosition.getX() + 0.5,
-					currentPosition.getY() + 0.5,
-					currentPosition.getZ() + 0.5,
-					25, 0.5, 1.0, 0.5, 0.05
+			cir.setReturnValue(
+					portTo(turtle, cir, level, end, currentPosition, ServerLevel.END_SPAWN_POINT.relative(Direction.UP, 10), 2) ?
+							TurtleCommandResult.success() :
+							TurtleCommandResult.failure("Movement failed")
 			);
-			targetLevel.sendParticles(
-					ParticleTypes.END_ROD,
-					newPosition.getX() + 0.5,
-					newPosition.getY() + 0.5,
-					newPosition.getZ() + 0.5,
-					25, 0.5, 1.0, 0.5, 0.05
-			);
-
-			TheCCTChallenge.LOGGER.info("The turtle should have succeeded...");
-
-			turtle.consumeFuel(1);
-
-			switch (this.direction) {
-				case FORWARD -> turtle.playAnimation(TurtleAnimation.MOVE_FORWARD);
-				case BACK -> turtle.playAnimation(TurtleAnimation.MOVE_BACK);
-				case UP -> turtle.playAnimation(TurtleAnimation.MOVE_UP);
-				case DOWN -> turtle.playAnimation(TurtleAnimation.MOVE_DOWN);
-			}
-
-			cir.setReturnValue(TurtleCommandResult.success());
 		}
 	}
 }

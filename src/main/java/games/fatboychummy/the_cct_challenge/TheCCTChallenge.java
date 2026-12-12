@@ -1,6 +1,7 @@
 package games.fatboychummy.the_cct_challenge;
 
 import games.fatboychummy.the_cct_challenge.command.ChallengeCommands;
+import games.fatboychummy.the_cct_challenge.gamerules.ChallengeGameRules;
 import games.fatboychummy.the_cct_challenge.resources.ResourcePacks;
 import games.fatboychummy.the_cct_challenge.world.player.PlayerPermissionHandler;
 import games.fatboychummy.the_cct_challenge.world.player.PlayerWelcomer;
@@ -30,5 +31,6 @@ public class TheCCTChallenge implements ModInitializer {
 		ChallengeCommands.init();
 		PlayerWelcomer.init();
 		ResourcePacks.init();
+		ChallengeGameRules.init();
 	}
 }

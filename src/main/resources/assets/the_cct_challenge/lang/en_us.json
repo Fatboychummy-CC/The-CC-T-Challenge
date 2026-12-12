@@ -12,5 +12,19 @@
 
   "message.the_cct_challenge.failed_permissions": "Could not find your permissions. Please try rejoining, and report this as a bug!",
 
-  "dataPack.cct_overrides.title": "The CC:Tweaked Challenge Overrides"
+  "dataPack.cct_overrides.title": "The CC:Tweaked Challenge Overrides",
+
+  "customGameRuleCategory.the_cct_challenge": "CC:T Challenge",
+  "gamerule.autonomousMode": "Autonomous Mode",
+  "gamerule.autonomousMode.description": "Autonomous mode disallows the player interacting with anything in the world, and loads one file onto the first turtle.",
+  "gamerule.turtleNetherPortalCost": "Turtle Nether Portal Fuel Cost",
+  "gamerule.turtleNetherPortalCost.description": "The fuel cost of a turtle entering a nether portal.",
+  "gamerule.turtleEndPortalCost": "Turtle End Portal Fuel Cost",
+  "gamerule.turtleEndPortalCost.description": "The fuel cost of a turtle entering the end portal.",
+  "gamerule.basicTurtleFuel": "Basic Turtle Fuel Limit",
+  "gamerule.basicTurtleFuel.description": "The fuel limit of a basic turtle.",
+  "gamerule.advancedTurtleFuel": "Advanced Turtle Fuel Limit",
+  "gamerule.advancedTurtleFuel.description": "The fuel limit of an advanced turtle.",
+  "gamerule.lockChallengeRules": "Lock Challenge Rules",
+  "gamerule.lockChallengeRules.description": "Whether to block changes to challenge rules once the world has been created."
 }

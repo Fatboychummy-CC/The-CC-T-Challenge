@@ -1,0 +1,7 @@
+{
+  "type": "computercraft:tool",
+  "item": "diamond_sword",
+  "damageMultiplier": 9,
+  "allowEnchantments": true,
+  "consumeDurability": "always"
+}

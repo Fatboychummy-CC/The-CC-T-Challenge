@@ -8,7 +8,7 @@ Reason being, you really cannot just beat MC with just CC:T. There are loads of 
 
 - [x] Turtles can move through portals.
 - [x] Players are heavily restricted in the actions they can take.
-- [ ] Turtles can light End Portals.
+    - There is a lot of cleanup to do with this still.
 - [ ] Turtle fuel and fuel usage rework (minor-ish?)
     - Turtle fuel is used for progression.
     - Basic turtles have 7,500 fuel limit.
@@ -17,7 +17,13 @@ Reason being, you really cannot just beat MC with just CC:T. There are loads of 
       - You are required to get an advanced turtle to get to the nether.
     - It costs 100,000 fuel to teleport to the End.
       - To be real, the Nether has infinite lava, so you have an insane fuel source from there anyways. 100k fuel will be nothing at that point.
-- [ ] Uhhhh i forgor what else i needed im ngl im writing this readme at midnight who cares ill fix this up later
+    - Fuel limits likely will be set via config in the modpack, when completed.
+- [x] Turtles don't get absolutely railed by the ender dragon when it touches them naughtily
+    - Possibly did it? I just added turtles to the tag `BlockTags.DRAGON_IMMUNE`. still need to test.
+- [x] All tools are usable by the turtles by default, and they break!
+- [ ] The first turtle starts with a wooden axe and crafting table.
+- [ ] Turtles chunkload themselves magically.
+- [ ] more???
 
 ## Setup
 

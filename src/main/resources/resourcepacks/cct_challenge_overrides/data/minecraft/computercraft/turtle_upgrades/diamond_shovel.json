@@ -1,0 +1,6 @@
+{
+  "type": "computercraft:tool",
+  "item": "diamond_shovel",
+  "allowEnchantments": true,
+  "consumeDurability": "always"
+}

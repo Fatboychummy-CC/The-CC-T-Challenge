@@ -1,5 +1,6 @@
 package games.fatboychummy.the_cct_challenge.client.datagen;
 
+import dan200.computercraft.api.ComputerCraftTags;
 import games.fatboychummy.the_cct_challenge.world.ChallengeTags;
 import dan200.computercraft.shared.ModRegistry;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -34,12 +35,24 @@ public class ChallengeBlockTagProvider extends FabricTagProvider.BlockTagProvide
                 .add(ModRegistry.Blocks.TURTLE_ADVANCED.get())
                 .add(ModRegistry.Blocks.TURTLE_NORMAL.get())
         ;
+
         getOrCreateTagBuilder(ChallengeTags.BREAKABLE_BLOCKS)
                 .addOptionalTag(BlockTags.FLOWERS) // Allow players to decorate! Not much else to do anyways.
                 .addOptionalTag(BlockTags.FIRE) // we are not The Sims
         ;
+
         getOrCreateTagBuilder(ChallengeTags.PLACEABLE_BLOCKS)
                 .addOptionalTag(BlockTags.FLOWERS)
+        ;
+
+        getOrCreateTagBuilder(ComputerCraftTags.Blocks.COMPUTER)
+                .addOptionalTag(BlockTags.DRAGON_IMMUNE)
+                .addOptionalTag(BlockTags.WITHER_IMMUNE)
+        ;
+
+        getOrCreateTagBuilder(ComputerCraftTags.Blocks.TURTLE)
+                .addOptionalTag(BlockTags.DRAGON_IMMUNE)
+                .addOptionalTag(BlockTags.WITHER_IMMUNE)
         ;
     }
 }

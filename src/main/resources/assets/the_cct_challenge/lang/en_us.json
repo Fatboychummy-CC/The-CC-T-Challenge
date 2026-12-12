@@ -10,5 +10,7 @@
 
   "message.the_cct_challenge.help": "For help, please refer to the wiki at <TODO>!",
 
-  "message.the_cct_challenge.failed_permissions": "Could not find your permissions. Please try rejoining, and report this as a bug!"
+  "message.the_cct_challenge.failed_permissions": "Could not find your permissions. Please try rejoining, and report this as a bug!",
+
+  "dataPack.cct_overrides.title": "The CC:Tweaked Challenge Overrides"
 }

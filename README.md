@@ -24,6 +24,39 @@ Reason being, you really cannot just beat MC with just CC:T. There are loads of 
 - [x] A turtle spawns on world creation.
     - [x] The first turtle starts with a wooden axe and crafting table.
 - [ ] Turtles chunkload themselves magically.
+- [ ] Turtle Enchantment!
+    - Turtles roll their own random enchantments upon enchanting.
+    - Each time a turtle enchants a tool, it has a chance to:
+      1. Break the tool.
+      2. Enchant the tool with a weak effect.
+      3. Enchant the tool with a strong effect.
+    - Turtles gain experience every time they enchant a tool. They have ten levels they can go through. Breaking a tool does not yield experience.
+    - The experience level of the turtle decides how powerful of an enchantment a weak and strong enchantment is, and the **maximum amount of times a single item can be enchanted by a turtle**.
+        - Level 1: 75% break, 24% weak, 1% strong. Limit 1.
+        - Level 2: 66% break, 31% weak, 3% strong. Limit 1.
+        - Level 3: 60% break, 35% weak, 5% strong. Limit 1.
+        - Level 4: 50% break, 42% weak, 8% strong. Limit 1.
+        - Level 5: 40% break, 50% weak, 10% strong. Limit 2.
+        - Level 6: 33% break, 50% weak, 17% strong. Limit 2.
+        - Level 7: 30% break, 50% weak, 20% strong. Limit 2.
+        - Level 8: 25% break, 50% weak, 25% strong. Limit 2.
+        - Level 9: 20% break, 40% weak, 40% strong. Limit 3.
+        - Level 10: 5% break, 20% weak, 75% strong. Limit 3.
+        - Armor works the same as above, but the enchant limit is *doubled* for every level. (1-4 is 2, 5-8 is 4, 9-10 is 6). Getting your turtle enchanter up and running will help your survivability immensely, considering you cannot attack mobs.
+    - In the beginning, turtle enchantments are weak, they can only apply one to an item, and the item has a high chance of breaking.
+    - Later, the turtle can apply up to 3 enchantments to an item.
+    - It is probably a good idea to get the turtle a *lot* of wooden tools. Should you be able to supply the turtle with enough tools, strong enchantments are just a time challenge.
+    - **Tool enchantability has no effect on turtle enchantment**.
+    - Enchantments are rolled then attempted to be added to the tool.
+      - If you roll Fortune I three times, it will level up to Fortune II, but the last Fortune I will not apply, as it is not powerful enough to upgrade Fortune II to Fortune III.
+      - If you roll Fortune I twice, and Fortune II as your last enchant, it will upgrade to Fortune III.
+      - Similarly, rolling Fortune II then Fortune I two times should upgrade to Fortune III (not sure how I'll keep track of this in the items themselves).
+    - Rather than rolling from the global enchantment pool for a given item like vanilla enchantment does, turtles can only apply enchantments that will actually be useful to them (i.e: no efficiency enchantments on pickaxes! Turtles break things instantly anyways).
+- [ ] Tractor Beam???
+    - Holds an entity in place for up to... idk, 5 seconds or something?
+    - Probably useful against the dragon.
+- [ ] Emergency tools?
+    - Starting out may be a bit harsh. It'd be nice if there were single-use (or maybe like 10-use) tools that you spawned with that you could use to fend off a single zombie or something, or relocate your turtle once if it runs out of fuel.
 - [ ] more???
 
 ## Setup

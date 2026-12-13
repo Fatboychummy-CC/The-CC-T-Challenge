@@ -4,13 +4,22 @@ import net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry;
 import net.minecraft.world.level.GameRules;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class ChallengeGameRules {
     public static final String AUTONOMOUS_MODE_ID = "autonomousMode";
     public static final String TURTLE_NETHER_PORTAL_COST_ID = "turtleNetherPortalCost";
     public static final String TURTLE_END_PORTAL_COST_ID = "turtleEndPortalCost";
-    public static final String BASIC_TURTLE_FUEL_LIMIT_ID = "basicTurtleFuel";
-    public static final String ADVANCED_TURTLE_FUEL_LIMIT_ID = "advancedTurtleFuel";
     public static final String LOCK_CHALLENGE_RULES_ID = "lockChallengeRules";
+    private static final Set<String> RULE_SET = new HashSet<>();
+
+    public static void init() {
+        RULE_SET.add(AUTONOMOUS_MODE_ID);
+        RULE_SET.add(TURTLE_NETHER_PORTAL_COST_ID);
+        RULE_SET.add(TURTLE_END_PORTAL_COST_ID);
+        RULE_SET.add(LOCK_CHALLENGE_RULES_ID);
+    }
 
     public static final GameRules.Key<GameRules.BooleanValue> AUTONOMOUS_MODE =
             GameRuleRegistry.register(
@@ -31,18 +40,6 @@ public class ChallengeGameRules {
                     ChallengeGameRuleCategories.CHALLENGE,
                     GameRuleFactory.createIntRule(100_000, 1, 5_000_000)
             );
-    public static final GameRules.Key<GameRules.IntegerValue> BASIC_TURTLE_FUEL =
-            GameRuleRegistry.register(
-                    BASIC_TURTLE_FUEL_LIMIT_ID,
-                    ChallengeGameRuleCategories.CHALLENGE,
-                    GameRuleFactory.createIntRule(7_500, 1, 10_000_000)
-            );
-    public static final GameRules.Key<GameRules.IntegerValue> ADVANCED_TURTLE_FUEL =
-            GameRuleRegistry.register(
-                    ADVANCED_TURTLE_FUEL_LIMIT_ID,
-                    ChallengeGameRuleCategories.CHALLENGE,
-                    GameRuleFactory.createIntRule(200_000, 1, 10_000_000)
-            );
     public static final GameRules.Key<GameRules.BooleanValue> LOCK_CHALLENGE_RULES =
             GameRuleRegistry.register(
                 LOCK_CHALLENGE_RULES_ID,
@@ -50,7 +47,8 @@ public class ChallengeGameRules {
                     GameRuleFactory.createBooleanRule(true)
             );
 
-    public static void init() {
-        // Nothing?
+
+    public static boolean isChallengeGameRule(GameRules.Key<?> key) {
+        return RULE_SET.contains(key.getId());
     }
 }

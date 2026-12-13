@@ -3,7 +3,8 @@
 	"package": "games.fatboychummy.the_cct_challenge.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-		"TurtleMoveThroughPortalsMixin"
+		"TurtleMoveThroughPortalsMixin",
+		"GameRuleLocker"
 	],
 	"injectors": {
 		"defaultRequire": 1

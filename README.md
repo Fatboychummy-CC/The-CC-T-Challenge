@@ -57,6 +57,15 @@ Reason being, you really cannot just beat MC with just CC:T. There are loads of 
     - Probably useful against the dragon.
 - [ ] Emergency tools?
     - Starting out may be a bit harsh. It'd be nice if there were single-use (or maybe like 10-use) tools that you spawned with that you could use to fend off a single zombie or something, or relocate your turtle once if it runs out of fuel.
+- [ ] Steal from Plethora (or roll our own):
+  - [ ] Entity sensor
+  - [ ] Block scanner
+  - [ ] Ranged attack (frickin lazarrrr)
+- [ ] Chunk Scanner
+    - Finding the nether fortress (and bastion if we want turtles to trade) will be a
+      pain in the arse with a turtle. 
+    - Chunk scanner will return a random selection of blocks in the chunk it scans
+    - The chunk scanner has a range of 3 chunks.
 - [ ] more???
 
 ## Setup

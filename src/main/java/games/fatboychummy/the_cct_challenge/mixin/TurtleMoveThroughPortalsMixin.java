@@ -38,7 +38,7 @@ public class TurtleMoveThroughPortalsMixin {
 
 	@Unique
 	@Nullable
-    private static BlockPos getNetherPortalDestination(
+    private static BlockPos the_cct_challenge$getNetherPortalDestination(
 			ServerLevel source,
 			ServerLevel destination,
 			BlockPos sourcePos,
@@ -76,7 +76,7 @@ public class TurtleMoveThroughPortalsMixin {
 	}
 
 	@Unique
-	private boolean portTo(
+	private boolean the_cct_challenge$portTo(
 			ITurtleAccess turtle,
 			CallbackInfoReturnable<TurtleCommandResult> cir,
 			ServerLevel currentLevel,
@@ -98,7 +98,7 @@ public class TurtleMoveThroughPortalsMixin {
 		targetLevel.getChunkSource().addRegionTicket(
 				ChallengeTickets.TURTLE_PORTAL_TICKET,
 				new ChunkPos(position),
-				3,
+				ChallengeTickets.TURTLE_PORTAL_TICKET_LEVEL,
 				position
 		);
 
@@ -175,7 +175,7 @@ public class TurtleMoveThroughPortalsMixin {
 				return;
 			}
 
-			BlockPos netherPortalPos = getNetherPortalDestination(
+			BlockPos netherPortalPos = the_cct_challenge$getNetherPortalDestination(
 					level,
 					targetLevel,
 					newPosition,
@@ -191,7 +191,7 @@ public class TurtleMoveThroughPortalsMixin {
 			newPosition = netherPortalPos.relative(moveDirection);
 
 			cir.setReturnValue(
-					portTo(turtle, cir, level, targetLevel, currentPosition, newPosition, 1) ?
+					the_cct_challenge$portTo(turtle, cir, level, targetLevel, currentPosition, newPosition, 1) ?
 							TurtleCommandResult.success() :
 							TurtleCommandResult.failure("Movement failed")
 			);
@@ -203,7 +203,7 @@ public class TurtleMoveThroughPortalsMixin {
 				return;
 			}
 			cir.setReturnValue(
-					portTo(turtle, cir, level, end, currentPosition, ServerLevel.END_SPAWN_POINT.relative(Direction.UP, 10), 2) ?
+					the_cct_challenge$portTo(turtle, cir, level, end, currentPosition, ServerLevel.END_SPAWN_POINT.relative(Direction.UP, 10), 2) ?
 							TurtleCommandResult.success() :
 							TurtleCommandResult.failure("Movement failed")
 			);

@@ -27,6 +27,16 @@
   "gamerule.advancedTurtleFuel.description": "The fuel limit of an advanced turtle.",
   "gamerule.lockChallengeRules": "Lock Challenge Rules",
   "gamerule.lockChallengeRules.description": "Whether to block changes to challenge rules once the world has been created.",
+  "gamerule.turtleChunkloadRadius": "Turtle Chunkload Radius",
+  "gamerule.turtleChunkloadRadius.description": "The radius at which turtles will automatically chunkload themselves. Higher = less performance.",
+  "gamerule.giveStarterItems": "Give Emergency Items",
+  "gamerule.giveStarterItems.description": "Whether each player should receive emergency items upon joining the world.",
+  "gamerule.starterSwordDurability": "Starter Sword Durability",
+  "gamerule.starterSwordDurability.description": "The durability of the emergency sword.",
 
-  "commands.gamerule.locked": "Gamerule %s is locked."
+  "commands.gamerule.locked": "Gamerule %s is locked.",
+
+  "item.the_cct_challenge.bread": "Emergency Rations",
+  "item.the_cct_challenge.totem": "Last Stand",
+  "item.the_cct_challenge.sword": "The Big Bang"
 }

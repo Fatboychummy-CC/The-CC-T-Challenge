@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#minecraft:dragon_immune",
+      "required": false
+    },
+    {
+      "id": "#minecraft:wither_immune",
+      "required": false
+    }
+  ]
+}

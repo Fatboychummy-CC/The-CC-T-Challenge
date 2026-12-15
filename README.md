@@ -55,8 +55,19 @@ Reason being, you really cannot just beat MC with just CC:T. There are loads of 
 - [ ] Tractor Beam???
     - Holds an entity in place for up to... idk, 5 seconds or something?
     - Probably useful against the dragon.
-- [ ] Emergency tools?
-    - Starting out may be a bit harsh. It'd be nice if there were single-use (or maybe like 10-use) tools that you spawned with that you could use to fend off a single zombie or something, or relocate your turtle once if it runs out of fuel.
+- [x] Emergency tools?
+    - Starting out can be rough, especially the first night. You probably won't have
+      any sort of defense against mobs yet, so we give a few items to help:
+       1. A sword that bypasses challenge restrictions:
+          - The sword has 2 durability.
+          - The sword cannot be repaired.
+          - It instakills anything it hits.
+          - It has unbreaking I.
+            - You can kill 4 mobs on average with it, but you should not rely on it!
+          - **The sword cannot be used against the Ender Dragon, any Nether mobs, or**
+            **Endermen. There are more limits, but too lazy to type them rn**
+       2. A single totem of undying, your last stand.
+       3. Two pieces of bread, your only food. Get started on that fast.
 - [ ] Steal from Plethora (or roll our own):
   - [ ] Entity sensor
   - [ ] Block scanner

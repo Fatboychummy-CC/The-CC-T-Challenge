@@ -6,6 +6,7 @@ import games.fatboychummy.the_cct_challenge.resources.ResourcePacks;
 import games.fatboychummy.the_cct_challenge.world.player.PlayerPermissionHandler;
 import games.fatboychummy.the_cct_challenge.world.player.PlayerWelcomer;
 import games.fatboychummy.the_cct_challenge.world.worldgen.BonusTurtle;
+import games.fatboychummy.the_cct_challenge.world.worldgen.SpawnItems;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.ResourceLocation;
@@ -33,5 +34,6 @@ public class TheCCTChallenge implements ModInitializer {
 		ResourcePacks.init();
 		ChallengeGameRules.init();
 		BonusTurtle.init();
+		SpawnItems.init();
 	}
 }

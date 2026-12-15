@@ -13,8 +13,6 @@ public class PlayerWelcomer {
         ServerPlayConnectionEvents.JOIN.register(PlayerWelcomer::welcomePlayer);
     }
 
-
-
     private static void welcomePlayer(ServerGamePacketListener handler, PacketSender sender, MinecraftServer server) {
         ServerPlayer player = ((ServerGamePacketListenerImpl) handler).getPlayer();
 

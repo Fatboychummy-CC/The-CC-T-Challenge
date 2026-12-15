@@ -25,6 +25,10 @@
       "id": "#minecraft:campfires",
       "required": false
     },
+    {
+      "id": "#minecraft:beds",
+      "required": false
+    },
     "minecraft:lever",
     "minecraft:redstone_ore",
     "minecraft:deepslate_redstone_ore",

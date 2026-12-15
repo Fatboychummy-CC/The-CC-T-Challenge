@@ -25,6 +25,7 @@ public class ChallengeBlockTagProvider extends FabricTagProvider.BlockTagProvide
                 .addOptionalTag(BlockTags.WOODEN_TRAPDOORS)
                 .addOptionalTag(BlockTags.FENCE_GATES)
                 .addOptionalTag(BlockTags.CAMPFIRES)
+                .addOptionalTag(BlockTags.BEDS)
                 .add(Blocks.LEVER)
                 .add(Blocks.REDSTONE_ORE)
                 .add(Blocks.DEEPSLATE_REDSTONE_ORE)

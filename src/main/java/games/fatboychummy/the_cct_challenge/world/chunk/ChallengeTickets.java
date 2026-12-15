@@ -19,13 +19,9 @@ public class ChallengeTickets {
                     60 * 20 // A full 60 seconds.
             );
 
-    public static final int TURTLE_PORTAL_TICKET_LEVEL = ChunkLevel.byStatus(FullChunkStatus.ENTITY_TICKING);
-
     public static final TicketType<UUID> TURTLE_TICKET =
             TicketType.<UUID>create(
                     "turtle",
                     Comparator.naturalOrder()
             ); // Turtles keep their own chunk + 3 chunk radius around themselves loaded always.
-
-    public static final int TURTLE_TICKET_LEVEL = ChunkLevel.byStatus(FullChunkStatus.ENTITY_TICKING);
 }

@@ -23,7 +23,7 @@ Reason being, you really cannot just beat MC with just CC:T. There are loads of 
 - [x] All tools are usable by the turtles by default, and they break!
 - [x] A turtle spawns on world creation.
     - [x] The first turtle starts with a wooden axe and crafting table.
-- [ ] Turtles chunkload themselves magically.
+- [x] Turtles chunkload themselves magically.
 - [ ] Turtle Enchantment!
     - Turtles roll their own random enchantments upon enchanting.
     - Each time a turtle enchants a tool, it has a chance to:

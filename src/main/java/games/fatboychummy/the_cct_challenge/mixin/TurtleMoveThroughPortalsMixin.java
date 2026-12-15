@@ -98,7 +98,7 @@ public class TurtleMoveThroughPortalsMixin {
 		targetLevel.getChunkSource().addRegionTicket(
 				ChallengeTickets.TURTLE_PORTAL_TICKET,
 				new ChunkPos(position),
-				ChallengeTickets.TURTLE_PORTAL_TICKET_LEVEL,
+				5,
 				position
 		);
 

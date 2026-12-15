@@ -27,20 +27,12 @@ public class TurtleChunkloading {
 
     @Unique
     private void the_cct_challenge$wipeChunks(int radius, ServerLevel level, ChunkPos pos) {
-        ServerChunkCache chunks = level.getChunkSource();
-
-        for (int x = -radius; x <= radius; x++) {
-            for (int z = -radius; z <= radius; z++) {
-                ChunkPos chunk = new ChunkPos(pos.x + x, pos.z + z);
-
-                chunks.removeRegionTicket(
-                        ChallengeTickets.TURTLE_TICKET,
-                        chunk,
-                        ChallengeTickets.TURTLE_TICKET_LEVEL,
-                        the_cct_challenge$ticketRef
-                );
-            }
-        }
+        level.getChunkSource().removeRegionTicket(
+                ChallengeTickets.TURTLE_TICKET,
+                pos,
+                radius,
+                the_cct_challenge$ticketRef
+        );
     }
 
     @Unique
@@ -50,44 +42,22 @@ public class TurtleChunkloading {
             ChunkPos from,
             ChunkPos to
     ) {
-        ServerChunkCache chunks = level.getChunkSource();
-
-        for (int x = -radius; x <= radius; x++) {
-            for (int z = -radius; z <= radius; z++) {
-                ChunkPos oldChunk = new ChunkPos(from.x + x, from.z + z);
-
-                // Checks if this chunk is in the new radius.
-                if (Math.abs(oldChunk.x - to.x) <= radius &&
-                        Math.abs(oldChunk.z - to.z) <= radius) {
-                    continue;
-                }
-
-                chunks.removeRegionTicket(
-                        ChallengeTickets.TURTLE_TICKET,
-                        oldChunk,
-                        ChallengeTickets.TURTLE_TICKET_LEVEL,
-                        the_cct_challenge$ticketRef
-                );
-            }
-        }
+        level.getChunkSource().removeRegionTicket(
+                ChallengeTickets.TURTLE_TICKET,
+                from,
+                radius,
+                the_cct_challenge$ticketRef
+        );
     }
 
     @Unique
     private void the_cct_challenge$addChunks(int radius, ServerLevel level, ChunkPos pos) {
-        ServerChunkCache chunks = level.getChunkSource();
-
-        for (int x = -radius; x <= radius; x++) {
-            for (int z = -radius; z <= radius; z++) {
-                ChunkPos chunk = new ChunkPos(pos.x + x, pos.z + z);
-
-                chunks.addRegionTicket(
-                        ChallengeTickets.TURTLE_TICKET,
-                        chunk,
-                        ChallengeTickets.TURTLE_TICKET_LEVEL,
-                        the_cct_challenge$ticketRef
-                );
-            }
-        }
+        level.getChunkSource().addRegionTicket(
+                ChallengeTickets.TURTLE_TICKET,
+                pos,
+                radius,
+                the_cct_challenge$ticketRef
+        );
     }
 
     @Inject(

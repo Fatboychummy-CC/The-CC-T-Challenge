@@ -148,7 +148,6 @@ public class TurtleMoveThroughPortalsMixin {
 			cancellable = true
 	)
 	private void beforeObstructionCheck(ITurtleAccess turtle, CallbackInfoReturnable<TurtleCommandResult> cir) {
-		TheCCTChallenge.LOGGER.info("We done injected successfully nerds");
 		ServerLevel level = (ServerLevel) turtle.getLevel();
 		Direction moveDirection = this.direction.toWorldDir(turtle);
 		BlockPos currentPosition = turtle.getPosition();
@@ -156,7 +155,6 @@ public class TurtleMoveThroughPortalsMixin {
 		BlockState state = turtle.getLevel().getBlockState(newPosition);
 
 		if (state.is(Blocks.NETHER_PORTAL)) {
-			TheCCTChallenge.LOGGER.info("Le portalis");
 			// Force movement into the portal to succeed... So long as there's fuel.
 
 			if (turtle.isFuelNeeded() && turtle.getFuelLevel() < 1) {

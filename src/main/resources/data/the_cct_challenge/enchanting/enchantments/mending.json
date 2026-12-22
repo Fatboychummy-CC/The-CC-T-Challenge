@@ -1,0 +1,13 @@
+{
+  "enchantment": "minecraft:mending",
+  "applies_to": [
+    "all"
+  ],
+  "availability": [
+    {
+      "min_level": 7,
+      "type": "strong",
+      "strength": 1
+    }
+  ]
+}

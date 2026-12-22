@@ -1,0 +1,27 @@
+{
+  "enchantment": "minecraft:thorns",
+  "applies_to": [
+    "the_cct_challenge:enchantable/helmets",
+    "the_cct_challenge:enchantable/chestplates",
+    "the_cct_challenge:enchantable/leggings",
+    "the_cct_challenge:enchantable/boots"
+  ],
+  "availability": [
+    {
+      "min_level": 5,
+      "max_level": 6,
+      "type": "strong",
+      "strength": 1
+    },
+    {
+      "min_level": 7,
+      "type": "weak",
+      "strength": 1
+    },
+    {
+      "min_level": 7,
+      "type": "strong",
+      "strength": 2
+    }
+  ]
+}

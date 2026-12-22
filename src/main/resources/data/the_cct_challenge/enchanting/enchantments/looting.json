@@ -1,0 +1,36 @@
+{
+  "enchantment": "minecraft:looting",
+  "applies_to": [
+    "the_cct_challenge:enchantable/swords",
+    "the_cct_challenge:enchantable/axes"
+  ],
+  "availability": [
+    {
+      "min_level": 3,
+      "max_level": 8,
+      "type": "strong",
+      "strength": 1
+    },
+    {
+      "min_level": 9,
+      "type": "weak",
+      "strength": 1
+    },
+    {
+      "min_level": 7,
+      "max_level": 8,
+      "type": "strong",
+      "strength": 2
+    },
+    {
+      "min_level": 9,
+      "type": "weak",
+      "strength": 2
+    },
+    {
+      "min_level": 9,
+      "type": "strong",
+      "strength": 3
+    }
+  ]
+}

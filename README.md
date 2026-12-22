@@ -77,6 +77,12 @@ Reason being, you really cannot just beat MC with just CC:T. There are loads of 
       pain in the arse with a turtle. 
     - Chunk scanner will return a random selection of blocks in the chunk it scans
     - The chunk scanner has a range of 3 chunks.
+- [ ] VILLAGERS
+    - Players should not be able to interact with these nerds.
+    - [ ] Block: Villager Catcher
+        - Allows computers to interact/trade with villagers.
+        - infinite money glitch
+    - dont forget the fucking wandering trader
 - [ ] more???
 
 ## Setup

@@ -1,0 +1,62 @@
+{
+  "enchantments": [
+    "minecraft:protection",
+    "minecraft:projectile_protection",
+    "minecraft:blast_protection",
+    "minecraft:fire_protection"
+  ],
+  "applies_to": [
+    "the_cct_challenge:enchantable/helmets",
+    "the_cct_challenge:enchantable/chestplates",
+    "the_cct_challenge:enchantable/leggings",
+    "the_cct_challenge:enchantable/boots"
+  ],
+  "availability": [
+    {
+      "min_level": 1,
+      "max_level": 2,
+      "type": "weak",
+      "strength": 1
+    },
+    {
+      "min_level": 1,
+      "max_level": 2,
+      "type": "strong",
+      "strength": 2
+    },
+    {
+      "min_level": 3,
+      "max_level": 4,
+      "type": "weak",
+      "strength": 2
+    },
+    {
+      "min_level": 3,
+      "max_level": 4,
+      "type": "strong",
+      "strength": 3
+    },
+    {
+      "min_level": 5,
+      "max_level": 6,
+      "type": "weak",
+      "strength": 3
+    },
+    {
+      "min_level": 7,
+      "max_level": 9,
+      "type": "strong",
+      "strength": 4
+    },
+    {
+      "min_level": 9,
+      "type": "weak",
+      "strength": 4
+    },
+    {
+      "min_level": 10,
+      "type": "strong",
+      "strength": 5
+    }
+  ]
+}

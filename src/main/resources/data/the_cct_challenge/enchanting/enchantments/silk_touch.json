@@ -1,0 +1,16 @@
+{
+  "enchantment": "minecraft:silk_touch",
+  "applies_to": [
+    "the_cct_challenge:enchantable/pickaxes",
+    "the_cct_challenge:enchantable/axes",
+    "the_cct_challenge:enchantable/shovels",
+    "the_cct_challenge:enchantable/hoes"
+  ],
+  "availability": [
+    {
+      "min_level": 1,
+      "type": "weak",
+      "strength": 1
+    }
+  ]
+}

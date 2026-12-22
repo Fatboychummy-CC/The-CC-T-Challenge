@@ -1,0 +1,25 @@
+{
+  "enchantment": "minecraft:fire_aspect",
+  "applies_to": [
+    "the_cct_challenge:enchantable/swords",
+    "the_cct_challenge:enchantable/axes"
+  ],
+  "availability": [
+    {
+      "min_level": 3,
+      "max_level": 8,
+      "type": "strong",
+      "strength": 1
+    },
+    {
+      "min_level": 9,
+      "type": "weak",
+      "strength": 1
+    },
+    {
+      "min_level": 7,
+      "type": "strong",
+      "strength": 2
+    }
+  ]
+}

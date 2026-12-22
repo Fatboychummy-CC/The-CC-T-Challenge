@@ -1,7 +1,10 @@
 package games.fatboychummy.the_cct_challenge;
 
+import games.fatboychummy.the_cct_challenge.block.ChallengeBlocks;
 import games.fatboychummy.the_cct_challenge.command.ChallengeCommands;
 import games.fatboychummy.the_cct_challenge.gamerules.ChallengeGameRules;
+import games.fatboychummy.the_cct_challenge.peripheral.ChallengePeripherals;
+import games.fatboychummy.the_cct_challenge.resources.EnchantmentResourceLoader;
 import games.fatboychummy.the_cct_challenge.resources.ResourcePacks;
 import games.fatboychummy.the_cct_challenge.world.player.PlayerPermissionHandler;
 import games.fatboychummy.the_cct_challenge.world.player.PlayerWelcomer;
@@ -35,5 +38,8 @@ public class TheCCTChallenge implements ModInitializer {
 		ChallengeGameRules.init();
 		BonusTurtle.init();
 		SpawnItems.init();
+		ChallengeBlocks.init();
+		ChallengePeripherals.init();
+		EnchantmentResourceLoader.init();
 	}
 }

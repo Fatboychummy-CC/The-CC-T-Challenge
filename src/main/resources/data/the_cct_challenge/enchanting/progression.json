@@ -1,0 +1,94 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "break_chance": 75,
+      "weak_chance": 24,
+      "strong_chance": 1,
+      "enchantment_limit": 1,
+      "enchantment_time": 2500,
+      "threshold": 50
+    },
+    {
+      "level": 2,
+      "break_chance": 66,
+      "weak_chance": 31,
+      "strong_chance": 3,
+      "enchantment_limit": 1,
+      "enchantment_time": 20,
+      "threshold": 75
+    },
+    {
+      "level": 3,
+      "break_chance": 60,
+      "weak_chance": 35,
+      "strong_chance": 5,
+      "enchantment_limit": 1,
+      "enchantment_time": 17,
+      "threshold": 100
+    },
+    {
+      "level": 4,
+      "break_chance": 50,
+      "weak_chance": 42,
+      "strong_chance": 8,
+      "enchantment_limit": 1,
+      "enchantment_time": 15,
+      "threshold": 150
+    },
+    {
+      "level": 5,
+      "break_chance": 40,
+      "weak_chance": 50,
+      "strong_chance": 10,
+      "enchantment_limit": 2,
+      "enchantment_time": 13,
+      "threshold": 500
+    },
+    {
+      "level": 6,
+      "break_chance": 33,
+      "weak_chance": 50,
+      "strong_chance": 17,
+      "enchantment_limit": 2,
+      "enchantment_time": 10,
+      "threshold": 750
+    },
+    {
+      "level": 7,
+      "break_chance": 30,
+      "weak_chance": 50,
+      "strong_chance": 20,
+      "enchantment_limit": 2,
+      "enchantment_time": 8,
+      "threshold": 1000
+    },
+    {
+      "level": 8,
+      "break_chance": 25,
+      "weak_chance": 50,
+      "strong_chance": 25,
+      "enchantment_limit": 2,
+      "enchantment_time": 6,
+      "threshold": 1250
+    },
+    {
+      "level": 9,
+      "break_chance": 20,
+      "weak_chance": 40,
+      "strong_chance": 40,
+      "enchantment_limit": 3,
+      "enchantment_time": 3,
+      "threshold": 2000
+    },
+    {
+      "level": 10,
+      "break_chance": 5,
+      "weak_chance": 20,
+      "strong_chance": 75,
+      "enchantment_limit": 3,
+      "enchantment_time": 2,
+      "threshold": -1
+    }
+  ]
+}

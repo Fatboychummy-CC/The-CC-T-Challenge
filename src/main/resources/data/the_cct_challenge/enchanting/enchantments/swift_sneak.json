@@ -1,0 +1,25 @@
+{
+  "enchantment": "minecraft:swift_sneak",
+  "applies_to": [
+    "the_cct_challenge:enchantable/leggings"
+  ],
+  "availability": [
+    {
+      "min_level": 3,
+      "max_level": 4,
+      "type": "weak",
+      "strength": 1
+    },
+    {
+      "min_level": 5,
+      "max_level": 7,
+      "type": "weak",
+      "strength": 2
+    },
+    {
+      "min_level": 8,
+      "type": "weak",
+      "strength": 3
+    }
+  ]
+}

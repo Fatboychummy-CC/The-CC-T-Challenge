@@ -1,0 +1,25 @@
+{
+  "enchantment": "minecraft:respiration",
+  "applies_to": [
+    "the_cct_challenge:enchantable/helmets"
+  ],
+  "availability": [
+    {
+      "min_level": 1,
+      "max_level": 4,
+      "type": "weak",
+      "strength": 1
+    },
+    {
+      "min_level": 2,
+      "max_level": 5,
+      "type": "weak",
+      "strength": 2
+    },
+    {
+      "min_level": 3,
+      "type": "weak",
+      "strength": 3
+    }
+  ]
+}

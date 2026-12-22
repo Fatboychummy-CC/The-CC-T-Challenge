@@ -1,0 +1,36 @@
+{
+  "enchantments": [
+    "minecraft:feather_falling",
+    "minecraft:depth_strider",
+    "minecraft:frost_walker",
+    "minecraft:soul_speed"
+  ],
+  "applies_to": [
+    "the_cct_challenge:enchantable/boots"
+  ],
+  "availability": [
+    {
+      "min_level": 1,
+      "max_level": 4,
+      "type": "weak",
+      "strength": 1
+    },
+    {
+      "min_level": 3,
+      "max_level": 6,
+      "type": "weak",
+      "strength": 2
+    },
+    {
+      "min_level": 5,
+      "max_level": 8,
+      "type": "weak",
+      "strength": 3
+    },
+    {
+      "min_level": 8,
+      "type": "weak",
+      "strength": 4
+    }
+  ]
+}

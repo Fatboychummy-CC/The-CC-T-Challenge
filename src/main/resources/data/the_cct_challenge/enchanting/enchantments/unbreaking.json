@@ -1,0 +1,53 @@
+{
+  "enchantment": "minecraft:unbreaking",
+  "applies_to": [
+    "all"
+  ],
+  "availability": [
+    {
+      "min_level": 1,
+      "max_level": 7,
+      "type": "weak",
+      "strength": 1
+    },
+    {
+      "min_level": 1,
+      "max_level": 4,
+      "type": "strong",
+      "strength": 2
+    },
+    {
+      "min_level": 5,
+      "max_level": 8,
+      "type": "weak",
+      "strength": 2
+    },
+    {
+      "min_level": 4,
+      "max_level": 7,
+      "type": "strong",
+      "strength": 3
+    },
+    {
+      "min_level": 8,
+      "type": "weak",
+      "strength": 3
+    },
+    {
+      "min_level": 8,
+      "max_level": 9,
+      "type": "strong",
+      "strength": 4
+    },
+    {
+      "min_level": 10,
+      "type": "weak",
+      "strength": 4
+    },
+    {
+      "min_level": 10,
+      "type": "strong",
+      "strength": 5
+    }
+  ]
+}

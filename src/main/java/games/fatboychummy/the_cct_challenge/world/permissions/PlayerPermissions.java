@@ -89,8 +89,6 @@ public class PlayerPermissions {
         return isBypassed;
     }
 
-
-
     public boolean canPickupItems() {
         return isBypassed;
     }

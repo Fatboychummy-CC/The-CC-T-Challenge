@@ -1,27 +1,27 @@
 package games.fatboychummy.the_cct_challenge.block.block_entities;
 
+import games.fatboychummy.the_cct_challenge.TheCCTChallenge;
 import games.fatboychummy.the_cct_challenge.peripheral.enchantment.MechanizedEnchanterPeripheral;
+import games.fatboychummy.the_cct_challenge.peripheral.events.EnchanterLevelUpEvent;
 import games.fatboychummy.the_cct_challenge.peripheral.events.EnchantmentResultEvent;
-import games.fatboychummy.the_cct_challenge.resources.EnchantmentList;
-import games.fatboychummy.the_cct_challenge.resources.EnchantmentResourceLoader;
-import games.fatboychummy.the_cct_challenge.resources.ProgressionData;
+import games.fatboychummy.the_cct_challenge.resources.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
 import java.util.function.Predicate;
 
 public class MechanizedEnchanterBlockEntity extends BlockEntity implements Container {
-    private ItemStack stored = ItemStack.EMPTY;
+    private ItemStack stored = new ItemStack(Items.IRON_PICKAXE); //ItemStack.EMPTY;
     private int enchantmentLevel = 0;
     private int successfulEnchantments = 0;
     private boolean enchanting = false;
@@ -46,10 +46,11 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
         return enchanting;
     }
 
-    private boolean doot = false;
     public boolean hasEnchantableItem() {
-        doot = !doot;
-        return doot; // TODO
+        if (stored.isEmpty())
+            return false;
+
+        return !EnchantmentData.ItemType.fromItemStack(stored).equals(EnchantmentData.ItemType.NONE_APPLICABLE);
     }
 
     public int getEnchantmentLevel() {
@@ -88,52 +89,93 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
     ) {
         if (blockEntity.enchanting) {
             blockEntity.ticksRemaining--;
-            if (blockEntity.ticksRemaining <= 0) {
-                blockEntity.finishEnchant(level.isClientSide);
+            if (blockEntity.ticksRemaining <= 0 && !level.isClientSide) {
+                blockEntity.finishEnchant(level);
             }
-
         }
     }
 
-    public void finishEnchant(boolean isClientSide) {
-        if (isClientSide) return;
-        enchanting = false;
-        setChanged();
+    private void destroyItem() {
+        stored = ItemStack.EMPTY;
+    }
 
-        EnchantmentList list = EnchantmentResourceLoader.DATA.getLevel(enchantmentLevel);
-        boolean success = false; // todo
+    private EnchantmentEntry applyEnchant(EnchantmentData.ItemType itemType, Level level) {
+        ProgressionData.StrengthType strength = EnchantmentResourceLoader.DATA.getLevel(enchantmentLevel).rollStrength(level.random);
 
-        if (success) {
-            peripheral.queueEvent(new EnchantmentResultEvent(
-                    peripheral.getUUID(),
-                    true,
-                    "minecraft:bruh",
-                    3
-            ));
-            successfullyEnchant();
+        if (strength.equals(ProgressionData.StrengthType.BREAK)) {
+            // destroyItem(); // Temporarily ignore destroying the item.
+            TheCCTChallenge.LOGGER.info("The item would have broken but we decided not to for now.");
+            strength = ProgressionData.StrengthType.WEAK; // temporary.
         }
 
+        EnchantmentEntry rolled = EnchantmentResourceLoader.DATA.getLevel(enchantmentLevel).rollEnchantment(
+                level.random,
+                itemType,
+                strength
+        );
+
+        // TODO: Enchant
+
+        return rolled;
+    }
+
+    private boolean canEnchantFurther(EnchantmentData.ItemType itemType) {
+        return true; // FIXME
+    }
+
+    private void queueEnchantEvent(boolean success, String result, @Nullable Integer level) {
         peripheral.queueEvent(new EnchantmentResultEvent(
                 peripheral.getUUID(),
-                false,
-                "shit aint work",
-                null
+                success,
+                result,
+                level
         ));
     }
 
-    private boolean successfullyEnchant() {
+    private void queueEnchantEvent(boolean success, String result) {
+        queueEnchantEvent(success, result, null);
+    }
+
+    private void finishEnchant(Level level) {
+        enchanting = false;
+        setChanged();
+
+        if (stored.isEmpty()) {
+            queueEnchantEvent(false, "Item was removed.");
+            return;
+        }
+
+        EnchantmentData.ItemType itemType = EnchantmentData.ItemType.fromItemStack(stored);
+
+        if (!canEnchantFurther(itemType)) {
+            queueEnchantEvent(false, "Cannot enchant item further.");
+            return;
+        }
+
+        if (itemType.equals(EnchantmentData.ItemType.NONE_APPLICABLE)) {
+            queueEnchantEvent(false, "Not a valid item for enchanting.");
+            return;
+        }
+
+        EnchantmentEntry enchantment = applyEnchant(itemType, level);
+        queueEnchantEvent(true, enchantment.name(), enchantment.strength());
+        successfullyEnchant();
+    }
+
+    private void successfullyEnchant() {
         successfulEnchantments++;
 
         if (shouldLevelUp()) {
             enchantmentLevel++;
             successfulEnchantments = 0;
 
+            peripheral.queueEvent(new EnchanterLevelUpEvent(enchantmentLevel));
+
             setChanged();
-            return true;
+            return;
         }
 
         setChanged();
-        return false;
     }
 
     private boolean shouldLevelUp() {

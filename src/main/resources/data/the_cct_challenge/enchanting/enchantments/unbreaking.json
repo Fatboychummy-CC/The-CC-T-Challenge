@@ -6,7 +6,7 @@
   "availability": [
     {
       "min_level": 1,
-      "max_level": 7,
+      "max_level": 6,
       "type": "weak",
       "strength": 1
     },

@@ -1,5 +1,7 @@
 package games.fatboychummy.the_cct_challenge.resources;
 
+import games.fatboychummy.the_cct_challenge.world.ChallengeTags;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -29,7 +31,36 @@ public class EnchantmentData {
         CHESTPLATE,
         LEGGINGS,
         BOOTS,
-        ANY;
+        ANY,
+        NONE_APPLICABLE;
+
+        public static EnchantmentData.ItemType fromItemStack(ItemStack itemStack) {
+            if (itemStack.isEmpty())
+                return NONE_APPLICABLE;
+
+            if (itemStack.is(ChallengeTags.ENCHANTABLE_PICKAXES))
+                return PICKAXE;
+            if (itemStack.is(ChallengeTags.ENCHANTABLE_AXES))
+                return AXE;
+            if (itemStack.is(ChallengeTags.ENCHANTABLE_SHOVELS))
+                return SHOVEL;
+            if (itemStack.is(ChallengeTags.ENCHANTABLE_HOES))
+                return HOE;
+            if (itemStack.is(ChallengeTags.ENCHANTABLE_SWORDS))
+                return SWORD;
+            if (itemStack.is(ChallengeTags.ENCHANTABLE_BOWS))
+                return BOW;
+            if (itemStack.is(ChallengeTags.ENCHANTABLE_BOOTS))
+                return BOOTS;
+            if (itemStack.is(ChallengeTags.ENCHANTABLE_LEGGINGS))
+                return LEGGINGS;
+            if (itemStack.is(ChallengeTags.ENCHANTABLE_CHESTPLATES))
+                return CHESTPLATE;
+            if (itemStack.is(ChallengeTags.ENCHANTABLE_HELMETS))
+                return HELMET;
+
+            return NONE_APPLICABLE;
+        }
     }
 
     private final ArrayList<EnchantmentList> levels = new ArrayList<>();

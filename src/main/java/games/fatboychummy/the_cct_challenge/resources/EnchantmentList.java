@@ -74,7 +74,7 @@ public class EnchantmentList {
         List<EnchantmentEntry> selected = new ArrayList<>();
 
         for (EnchantmentEntry entry : enchantments) {
-            if (strong == entry.strong() && entry.appliesTo().contains(type)) {
+            if (strong == entry.strong() && (entry.appliesTo().contains(type) || entry.appliesTo().contains(EnchantmentData.ItemType.ANY))) {
                 selected.add(entry);
             }
         }

@@ -26,7 +26,6 @@ public class MechanizedEnchanterPeripheral implements IPeripheral {
 
     public MechanizedEnchanterPeripheral(MechanizedEnchanterBlockEntity blockEntity) {
         this.blockEntity = blockEntity;
-        TheCCTChallenge.LOGGER.info("CREATE BE: {}, P: {}", System.identityHashCode(this.blockEntity), System.identityHashCode(this));
     }
 
     public UUID getUUID() {
@@ -93,6 +92,13 @@ public class MechanizedEnchanterPeripheral implements IPeripheral {
         return EnchantmentResourceLoader.DATA.getLevel(getLevel()).getProgressionData().threshold() - blockEntity.getSuccessfulEnchantments();
     }
 
+    @LuaFunction(mainThread = true)
+    public final Object getItem() {
+
+
+        return new Object();
+    }
+
 
 
     @Override
@@ -113,8 +119,6 @@ public class MechanizedEnchanterPeripheral implements IPeripheral {
         Object[] args = event.getArgs();
         Object[] objects = new Object[args.length + 1]; // is it required to copy to a new object? idfk
         System.arraycopy(args, 0, objects, 1, args.length);
-
-        TheCCTChallenge.LOGGER.info("Queueing event '{}' to {} computers.", event.getEventName(), computers.size());
 
         synchronized (computers) {
             for (IComputerAccess computer : computers) {
@@ -139,35 +143,30 @@ public class MechanizedEnchanterPeripheral implements IPeripheral {
         @Override
         @NotNull
         public MethodResult resume(Object @NotNull [] objects) {
-            TheCCTChallenge.LOGGER.info("[EnchantCallback] Resume: {}", objects.length);
 
             // No args, ignore
             if (objects.length == 0)
                 return pull;
-            TheCCTChallenge.LOGGER.info("[EnchantCallback] Has args");
 
             // Early check for `task_complete`.
             if ("task_complete".equals(objects[0])) {
-                TheCCTChallenge.LOGGER.info("[EnchantCallback] task complete");
                 if (objects.length < 3)
                     return pull; // malformed task_completed
-                TheCCTChallenge.LOGGER.info("[EnchantCallback] Not malformed (yet)");
+
                 if (!(objects[1] instanceof Number id) || id.longValue() != taskID)
                     return pull; // not our task
-                TheCCTChallenge.LOGGER.info("[EnchantCallback] Is our task");
+
                 if (!(objects[2] instanceof Boolean success) || !success) {
                     String error = objects.length > 3 && objects[3] instanceof String s ? s + " | Please report this." : "Task execution failed. Please report this.";
                     return MethodResult.of(false, error); // Unknown (or possibly known) error
                 }
-                TheCCTChallenge.LOGGER.info("[EnchantCallback] Success?");
+
                 if (objects.length < 4 || !(objects[3] instanceof Boolean started))
-                    return MethodResult.of(false, "Malformed task response. Please report this."); // malformed task_completed for our own task
-                TheCCTChallenge.LOGGER.info("[EnchantCallback] Not malformed 2.0");
+                    return MethodResult.of(false, MALFORMED); // malformed task_completed for our own task
 
 
                 if (objects.length > 4 && objects[4] instanceof String message)
                     return MethodResult.of(false, message); // Already enchanting / no enchantable item
-                TheCCTChallenge.LOGGER.info("[EnchantCallback] No other error.");
 
                 if (!started)
                     return MethodResult.of(false, "The enchanter doesn't feel like it right now."); // Any other reason for failure???
@@ -179,18 +178,16 @@ public class MechanizedEnchanterPeripheral implements IPeripheral {
             // Not our event
             if (objects.length < 5 || !EnchantmentResultEvent.EVENT.equals(objects[0]))
                 return pull;
-            TheCCTChallenge.LOGGER.info("[EnchantCallback] Is our event.");
 
             // Not our enchanter
             if (!(objects[2] instanceof String eventUUID) || !uuid.equals(eventUUID))
                 return pull;
-            TheCCTChallenge.LOGGER.info("[EnchantCallback] Is our enchanter");
 
             // Validation
             if (!(objects[3] instanceof Boolean success) || !(objects[4] instanceof String message))
                 return MethodResult.of(false, MALFORMED);
             if (success) {
-                if (objects.length != 6 || !(objects[5] instanceof Integer power))
+                if (objects.length != 6 || !(objects[5] instanceof Number power))
                     return MethodResult.of(false, MALFORMED);
 
                 // We all good

@@ -1,6 +1,8 @@
 package games.fatboychummy.the_cct_challenge.resources;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
@@ -10,8 +12,8 @@ import java.util.Set;
 /**
  * An individual enchantment.
  */
-public record EnchantmentEntry(String name, int strength, boolean strong, Set<EnchantmentData.ItemType> appliesTo) {
-    public static final EnchantmentEntry NONE = new EnchantmentEntry("NONE", 0, false, new HashSet<>());
+public record EnchantmentEntry(String name, Enchantment loaded, int power, boolean strong, Set<EnchantmentData.ItemType> appliesTo) {
+    public static final EnchantmentEntry NONE = new EnchantmentEntry("NONE_DO_NOT_USE", Enchantments.VANISHING_CURSE, 0, false, new HashSet<>());
 
     @NotNull
     public String toString() {
@@ -21,7 +23,7 @@ public record EnchantmentEntry(String name, int strength, boolean strong, Set<En
                 .append("  ")
                 .append(Component.translatable(translationString).getString())
                 .append(" ")
-                .append(strength)
+                .append(power)
                 .append(" (")
                 .append(strong?"strong":"weak")
                 .append("):\n");

@@ -1,5 +1,6 @@
 package games.fatboychummy.the_cct_challenge.peripheral.enchantment;
 
+import dan200.computercraft.api.detail.VanillaDetailRegistries;
 import dan200.computercraft.api.lua.*;
 import dan200.computercraft.api.peripheral.IComputerAccess;
 import dan200.computercraft.api.peripheral.IPeripheral;
@@ -9,15 +10,14 @@ import games.fatboychummy.the_cct_challenge.peripheral.events.ComputerEvent;
 import games.fatboychummy.the_cct_challenge.peripheral.events.EnchantmentResultEvent;
 import games.fatboychummy.the_cct_challenge.resources.EnchantmentData;
 import games.fatboychummy.the_cct_challenge.resources.EnchantmentResourceLoader;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 public class MechanizedEnchanterPeripheral implements IPeripheral {
     private final List<@NotNull IComputerAccess> computers = new ArrayList<>();
@@ -47,7 +47,7 @@ public class MechanizedEnchanterPeripheral implements IPeripheral {
     @Override
     @Nullable
     public Object getTarget() {
-        return this.blockEntity.getBlockPos();
+        return this.blockEntity;
     }
 
     @Override
@@ -93,10 +93,25 @@ public class MechanizedEnchanterPeripheral implements IPeripheral {
     }
 
     @LuaFunction(mainThread = true)
-    public final Object getItem() {
+    public final @Nullable Map<?, ?> getItem() {
+        ItemStack stored = blockEntity.getStoredItem();
+
+        return stored.isEmpty() ? null : VanillaDetailRegistries.ITEM_STACK.getDetails(stored);
+    }
+
+    @LuaFunction(mainThread = true)
+    public final String testBlockEntity() {
+        var storage = ItemStorage.SIDED.find(
+                blockEntity.getLevel(),
+                blockEntity.getBlockPos(),
+                blockEntity.getBlockState(),
+                blockEntity,
+                null
+        );
 
 
-        return new Object();
+        TheCCTChallenge.LOGGER.info("ENCHANTER STORAGE: {}", storage);
+        return storage == null ? "NAR" : "YAR";
     }
 
 

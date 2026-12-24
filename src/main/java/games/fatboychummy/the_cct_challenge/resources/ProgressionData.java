@@ -16,7 +16,7 @@ public record ProgressionData(int breakWeight, int failWeight, int weakWeight, i
     }
 
     public StrengthType roll(RandomSource random) {
-        final int totalWeight = breakWeight + weakWeight + strongWeight;
+        final int totalWeight = breakWeight + failWeight + weakWeight + strongWeight;
         final int rolled = random.nextInt(0, totalWeight);
 
         if (rolled < breakWeight)

@@ -2,8 +2,12 @@ package games.fatboychummy.the_cct_challenge.block;
 
 import games.fatboychummy.the_cct_challenge.TheCCTChallenge;
 import games.fatboychummy.the_cct_challenge.block.block_entities.ChallengeBlockEntityTypes;
+import games.fatboychummy.the_cct_challenge.block.block_entities.MechanizedEnchanterBlockEntity;
+import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -30,7 +34,7 @@ public class ChallengeBlocks {
     }
 
     public static void init() {
-        TheCCTChallenge.LOGGER.info("Registering blocks for The CC:T Challenge.");
+        TheCCTChallenge.LOGGER.info("REGISTER BLOCKS");
         ChallengeBlockEntityTypes.init();
     }
 }

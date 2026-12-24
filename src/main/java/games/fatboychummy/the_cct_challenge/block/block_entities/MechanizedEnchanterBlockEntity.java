@@ -1,6 +1,5 @@
 package games.fatboychummy.the_cct_challenge.block.block_entities;
 
-import games.fatboychummy.the_cct_challenge.TheCCTChallenge;
 import games.fatboychummy.the_cct_challenge.peripheral.enchantment.MechanizedEnchanterPeripheral;
 import games.fatboychummy.the_cct_challenge.peripheral.events.EnchanterLevelUpEvent;
 import games.fatboychummy.the_cct_challenge.peripheral.events.EnchantmentResultEvent;
@@ -71,10 +70,13 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
         }
 
         enchanting = true;
-        ticksRemaining = EnchantmentResourceLoader.DATA
+        ticksRemaining = 2; // FIXME Temporary
+        /*ticksRemaining = EnchantmentResourceLoader.DATA
                 .getLevel(enchantmentLevel)
                 .getProgressionData()
                 .enchantmentTime();
+
+         */
 
         setChanged();
 
@@ -95,6 +97,10 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
         }
     }
 
+    public ItemStack getStoredItem() {
+        return stored;
+    }
+
     private void destroyItem() {
         stored = ItemStack.EMPTY;
     }
@@ -102,9 +108,8 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
     private @Nullable EnchantmentEntry applyEnchant(EnchantmentData.ItemType itemType, Level level) {
         ProgressionData.StrengthType strength = EnchantmentResourceLoader.DATA.getLevel(enchantmentLevel).rollStrength(level.random);
 
-        if (strength.equals(ProgressionData.StrengthType.FAIL)) {
+        if (strength.equals(ProgressionData.StrengthType.FAIL))
             return EnchantmentEntry.NONE;
-        }
 
         if (strength.equals(ProgressionData.StrengthType.BREAK)) {
             //destroyItem(); temp disable
@@ -117,7 +122,10 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
                 strength
         );
 
-        // TODO: Enchant
+        if (rolled == null)
+            return EnchantmentEntry.NONE;
+
+        stored.enchant(rolled.loaded(), rolled.power());
 
         return rolled;
     }
@@ -126,17 +134,22 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
         return true; // FIXME
     }
 
-    private void queueEnchantEvent(boolean success, String result, @Nullable Integer level) {
+    private void queueEnchantSuccess(String result, @Nullable Integer level) {
         peripheral.queueEvent(new EnchantmentResultEvent(
                 peripheral.getUUID(),
-                success,
+                true,
                 result,
                 level
         ));
     }
 
-    private void queueEnchantEvent(boolean success, String result) {
-        queueEnchantEvent(success, result, null);
+    private void queueEnchantFail(String result) {
+        peripheral.queueEvent(new EnchantmentResultEvent(
+                peripheral.getUUID(),
+                false,
+                result,
+                null
+        ));
     }
 
     private void finishEnchant(Level level) {
@@ -144,34 +157,34 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
         setChanged();
 
         if (stored.isEmpty()) {
-            queueEnchantEvent(false, "Item was removed.");
+            queueEnchantFail("Item was removed.");
             return;
         }
 
         EnchantmentData.ItemType itemType = EnchantmentData.ItemType.fromItemStack(stored);
 
         if (!canEnchantFurther(itemType)) {
-            queueEnchantEvent(false, "Cannot enchant item further.");
+            queueEnchantFail("Cannot enchant item further.");
             return;
         }
 
         if (itemType.equals(EnchantmentData.ItemType.NONE_APPLICABLE)) {
-            queueEnchantEvent(false, "Not a valid item for enchanting.");
+            queueEnchantFail("Not a valid item for enchanting.");
             return;
         }
 
         EnchantmentEntry enchantment = applyEnchant(itemType, level);
 
         if (enchantment == null) {
-            queueEnchantEvent(false, "Item broke.");
+            queueEnchantFail("Item broke.");
             return;
         }
         if (enchantment == EnchantmentEntry.NONE) {
-            queueEnchantEvent(false, "Enchantment failed.");
+            queueEnchantFail("Enchantment failed.");
             return;
         }
 
-        queueEnchantEvent(true, enchantment.name(), enchantment.strength());
+        queueEnchantSuccess(enchantment.name(), enchantment.power());
         successfullyEnchant();
     }
 
@@ -250,6 +263,12 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
         ItemStack _stored = stored;
         stored = ItemStack.EMPTY;
 
+        if (enchanting) {
+            enchanting = false;
+            ticksRemaining = 0;
+            queueEnchantFail("Item was removed.");
+        }
+
         this.setChanged();
 
         return _stored;
@@ -304,10 +323,7 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack itemStack) {
-        if (slot != 0)
-            return false;
-
-        return itemStack.isEnchantable();
+        return slot == 0;
     }
 
     @Override
@@ -317,7 +333,7 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
 
     @Override
     public boolean canTakeItem(Container container, int slot, ItemStack itemStack) {
-        return slot == 0;
+        return slot == 0 && !stored.isEmpty();
     }
 
     @Override

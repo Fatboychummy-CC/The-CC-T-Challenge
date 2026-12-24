@@ -4,12 +4,14 @@ import com.google.gson.*;
 import games.fatboychummy.the_cct_challenge.TheCCTChallenge;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.enchantment.Enchantment;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
@@ -111,6 +113,19 @@ public class EnchantmentResourceLoader extends SimplePreparableReloadListener<En
         }
     }
 
+    private static Enchantment getEnchantment(String id) {
+        ResourceLocation identifier = ResourceLocation.tryParse(id);
+        if (identifier == null)
+            throw new IllegalArgumentException("Invalid enchantment ID: " + id);
+
+        Enchantment enchantment = BuiltInRegistries.ENCHANTMENT.get(identifier);
+
+        if (enchantment == null)
+            throw new IllegalArgumentException("Unknown enchantment ID: " + id);
+
+        return enchantment;
+    }
+
     private static void loadSingleAvailability(
             EnchantmentData data,
             JsonElement element,
@@ -136,6 +151,7 @@ public class EnchantmentResourceLoader extends SimplePreparableReloadListener<En
             enchantmentEntries.add(
                     new EnchantmentEntry(
                             enchantment,
+                            getEnchantment(enchantment),
                             strength,
                             strong,
                             appliesTo

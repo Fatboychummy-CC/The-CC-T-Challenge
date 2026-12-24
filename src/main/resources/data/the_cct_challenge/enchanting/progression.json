@@ -2,7 +2,8 @@
   "levels": [
     {
       "level": 1,
-      "break_chance": 70,
+      "break_chance": 40,
+      "fail_chance": 30,
       "weak_chance": 29,
       "strong_chance": 1,
       "enchantment_limit": 1,
@@ -11,7 +12,8 @@
     },
     {
       "level": 2,
-      "break_chance": 60,
+      "break_chance": 30,
+      "fail_chance": 30,
       "weak_chance": 37,
       "strong_chance": 3,
       "enchantment_limit": 1,
@@ -20,7 +22,8 @@
     },
     {
       "level": 3,
-      "break_chance": 55,
+      "break_chance": 25,
+      "fail_chance": 30,
       "weak_chance": 40,
       "strong_chance": 5,
       "enchantment_limit": 1,
@@ -29,7 +32,8 @@
     },
     {
       "level": 4,
-      "break_chance": 50,
+      "break_chance": 20,
+      "fail_chance": 30,
       "weak_chance": 42,
       "strong_chance": 8,
       "enchantment_limit": 1,
@@ -38,7 +42,8 @@
     },
     {
       "level": 5,
-      "break_chance": 40,
+      "break_chance": 10,
+      "fail_chance": 30,
       "weak_chance": 49,
       "strong_chance": 11,
       "enchantment_limit": 2,
@@ -47,7 +52,8 @@
     },
     {
       "level": 6,
-      "break_chance": 30,
+      "break_chance": 10,
+      "fail_chance": 20,
       "weak_chance": 56,
       "strong_chance": 14,
       "enchantment_limit": 2,
@@ -56,7 +62,8 @@
     },
     {
       "level": 7,
-      "break_chance": 25,
+      "break_chance": 10,
+      "fail_chance": 15,
       "weak_chance": 58,
       "strong_chance": 17,
       "enchantment_limit": 2,
@@ -65,7 +72,8 @@
     },
     {
       "level": 8,
-      "break_chance": 20,
+      "break_chance": 10,
+      "fail_chance": 10,
       "weak_chance": 59,
       "strong_chance": 21,
       "enchantment_limit": 2,
@@ -74,7 +82,8 @@
     },
     {
       "level": 9,
-      "break_chance": 15,
+      "break_chance": 5,
+      "fail_chance": 10,
       "weak_chance": 60,
       "strong_chance": 25,
       "enchantment_limit": 3,
@@ -83,7 +92,8 @@
     },
     {
       "level": 10,
-      "break_chance": 10,
+      "break_chance": 5,
+      "fail_chance": 5,
       "weak_chance": 60,
       "strong_chance": 30,
       "enchantment_limit": 3,

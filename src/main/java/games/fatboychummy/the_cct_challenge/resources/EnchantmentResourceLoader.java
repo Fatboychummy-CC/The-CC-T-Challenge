@@ -172,6 +172,7 @@ public class EnchantmentResourceLoader extends SimplePreparableReloadListener<En
                 JsonObject level = element.getAsJsonObject();
 
                 int breakChance = level.get("break_chance").getAsInt();
+                int failChance = level.get("fail_chance").getAsInt();
                 int weakChance = level.get("weak_chance").getAsInt();
                 int strongChance = level.get("strong_chance").getAsInt();
                 int limit = level.get("enchantment_limit").getAsInt();
@@ -179,7 +180,7 @@ public class EnchantmentResourceLoader extends SimplePreparableReloadListener<En
                 int threshold = level.get("threshold").getAsInt();
 
                 data.putLevel(
-                        new EnchantmentList(breakChance, weakChance, strongChance, limit, time, threshold)
+                        new EnchantmentList(breakChance, failChance, weakChance, strongChance, limit, time, threshold)
                 );
             }
         } catch (IOException e) {

@@ -99,13 +99,16 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
         stored = ItemStack.EMPTY;
     }
 
-    private EnchantmentEntry applyEnchant(EnchantmentData.ItemType itemType, Level level) {
+    private @Nullable EnchantmentEntry applyEnchant(EnchantmentData.ItemType itemType, Level level) {
         ProgressionData.StrengthType strength = EnchantmentResourceLoader.DATA.getLevel(enchantmentLevel).rollStrength(level.random);
 
+        if (strength.equals(ProgressionData.StrengthType.FAIL)) {
+            return EnchantmentEntry.NONE;
+        }
+
         if (strength.equals(ProgressionData.StrengthType.BREAK)) {
-            // destroyItem(); // Temporarily ignore destroying the item.
-            TheCCTChallenge.LOGGER.info("The item would have broken but we decided not to for now.");
-            strength = ProgressionData.StrengthType.WEAK; // temporary.
+            //destroyItem(); temp disable
+            return null;
         }
 
         EnchantmentEntry rolled = EnchantmentResourceLoader.DATA.getLevel(enchantmentLevel).rollEnchantment(
@@ -158,6 +161,16 @@ public class MechanizedEnchanterBlockEntity extends BlockEntity implements Conta
         }
 
         EnchantmentEntry enchantment = applyEnchant(itemType, level);
+
+        if (enchantment == null) {
+            queueEnchantEvent(false, "Item broke.");
+            return;
+        }
+        if (enchantment == EnchantmentEntry.NONE) {
+            queueEnchantEvent(false, "Enchantment failed.");
+            return;
+        }
+
         queueEnchantEvent(true, enchantment.name(), enchantment.strength());
         successfullyEnchant();
     }

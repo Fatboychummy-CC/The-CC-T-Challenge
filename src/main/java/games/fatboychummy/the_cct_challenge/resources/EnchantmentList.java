@@ -14,9 +14,10 @@ public class EnchantmentList {
     private final ProgressionData progressionData;
     private final int enchantmentLimit;
 
-    public EnchantmentList(int breakWeight, int weakWeight, int strongWeight, int enchantmentLimit, int enchantmentTime, int threshold) {
+    public EnchantmentList(int breakWeight, int failChance, int weakWeight, int strongWeight, int enchantmentLimit, int enchantmentTime, int threshold) {
         progressionData = new ProgressionData(
                 breakWeight,
+                failChance,
                 weakWeight,
                 strongWeight,
                 enchantmentTime,
@@ -34,6 +35,8 @@ public class EnchantmentList {
         StringBuilder builder = new StringBuilder()
                 .append(" Weights: [B:")
                 .append(progressionData.breakWeight())
+                .append("|F:")
+                .append(progressionData.failWeight())
                 .append("|W:")
                 .append(progressionData.weakWeight())
                 .append("|S:")

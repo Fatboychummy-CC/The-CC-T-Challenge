@@ -69,27 +69,32 @@ public class MechanizedEnchanterPeripheral implements IPeripheral {
 
     @LuaFunction(mainThread = true)
     public final int getLevel() {
-        return blockEntity.getEnchantmentLevel();
+        return blockEntity.getEnchantmentLevel() + 1;
     }
 
     @LuaFunction(mainThread = true)
     public final int getTime() {
-        return EnchantmentResourceLoader.DATA.getLevel(getLevel()).getProgressionData().enchantmentTime();
+        return EnchantmentResourceLoader.DATA.getLevel(blockEntity.getEnchantmentLevel())
+                .getProgressionData()
+                .enchantmentTime();
     }
 
     @LuaFunction(mainThread = true)
     public final int getToolLimit() {
-        return EnchantmentResourceLoader.DATA.getLevel(getLevel()).getEnchantmentLimitFor(EnchantmentData.ItemType.PICKAXE);
+        return EnchantmentResourceLoader.DATA.getLevel(blockEntity.getEnchantmentLevel())
+                .getEnchantmentLimitFor(EnchantmentData.ItemType.PICKAXE);
     }
 
     @LuaFunction(mainThread = true)
     public final int getArmorLimit() {
-        return EnchantmentResourceLoader.DATA.getLevel(getLevel()).getEnchantmentLimitFor(EnchantmentData.ItemType.CHESTPLATE);
+        return EnchantmentResourceLoader.DATA.getLevel(blockEntity.getEnchantmentLevel())
+                .getEnchantmentLimitFor(EnchantmentData.ItemType.CHESTPLATE);
     }
 
     @LuaFunction(mainThread = true)
     public final int getEnchantsToNextLevel() {
-        return EnchantmentResourceLoader.DATA.getLevel(getLevel()).getProgressionData().threshold() - blockEntity.getSuccessfulEnchantments();
+        return EnchantmentResourceLoader.DATA.getLevel(blockEntity.getEnchantmentLevel())
+                .getProgressionData().threshold() - blockEntity.getSuccessfulEnchantments();
     }
 
     @LuaFunction(mainThread = true)
